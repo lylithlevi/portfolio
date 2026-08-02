@@ -6,7 +6,60 @@
 <title>Freelancer✿</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>
+  /* Fixed Sharp Rendering & Crisp Framing for Case Studies */
+  .case-img {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: #111827;
+    overflow: hidden;
+    border: 3px solid #1e293b;
+    box-shadow: inset 0 0 0 2px #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
+  .case-img-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;
+    display: block;
+  }
+
+  /* Fallback placeholder if local image fails to load */
+  .case-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--pink, #f472b6);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    gap: 10px;
+  }
+
+  .case-card {
+    border: 3px solid #334155;
+    box-shadow: 4px 4px 0px #000;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: #18181b;
+  }
+
+  .case-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 6px 6px 0px var(--green, #4ade80);
+  }
+</style>
 </head>
 <body>
 
@@ -55,16 +108,13 @@
 
   <div class="hero-character">
     <!-- Pixel art character -->
-    <img src="img/cat.png" alt="art">
-
-
+    <img src="img/cat.png" alt="art" onerror="this.style.display='none'">
 
     <!-- Floating badges -->
-    <div class="float-el fe1">✦ FIGMA PRO</div>
+    <div class="float-el fe1">✦ FIGMA / XD</div>
     <div class="float-el fe2">♥ PIXEL ART</div>
     <div class="float-el fe3">★ UX/UI</div>
-    <div class="float-el fe4">★ Video Edit</div>
-
+    <div class="float-el fe4">★ VIDEO EDIT</div>
   </div>
 </section>
 
@@ -78,87 +128,87 @@
   </div>
 
   <div style="max-width:1000px;margin:0 auto">
-    <div class="skill-cat-title">▸ DESIGN</div>
+    <div class="skill-cat-title">▸ UX/UI DESIGN</div>
     <div class="skills-grid">
       <div class="skill-card">
         <span class="skill-icon">🎨</span>
-        <span class="skill-name">FIGMA</span>
-        <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
-        <div class="skill-lvl">LVL 80 — COMFORTABLE</div>
+        <span class="skill-name">FIGMA & ADOBE XD</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+        <div class="skill-lvl">LVL 85 — EXPERT</div>
       </div>
       <div class="skill-card">
         <span class="skill-icon">🖌️</span>
-        <span class="skill-name">UI DESIGN</span>
-        <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%;animation-delay:0.1s"></div></div>
-        <div class="skill-lvl">LVL 75 — TRAINED</div>
+        <span class="skill-name">WIREFRAMING & PROTOTYPING</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%;animation-delay:0.1s"></div></div>
+        <div class="skill-lvl">LVL 80 — ADVANCED</div>
       </div>
       <div class="skill-card">
         <span class="skill-icon">🔬</span>
-        <span class="skill-name">UX RESEARCH</span>
+        <span class="skill-name">USABILITY TESTING & RESEARCH</span>
         <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%;animation-delay:0.2s"></div></div>
         <div class="skill-lvl">LVL 75 — COMFORTABLE</div>
       </div>
       <div class="skill-card">
-        <span class="skill-icon">⚡</span>
-        <span class="skill-name">PROTOTYPING</span>
-        <div class="skill-bar-wrap"><div class="skill-bar" style="width:70%;animation-delay:0.3s"></div></div>
-        <div class="skill-lvl">LVL 70 — COMFORTABLE</div>
+        <span class="skill-icon">🗺️</span>
+        <span class="skill-name">USER-CENTERED DESIGN</span>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%;animation-delay:0.3s"></div></div>
+        <div class="skill-lvl">LVL 80 — TRAINED</div>
       </div>
     </div>
 
-    <div class="skill-cat-title">▸ ART + MOTION</div>
+    <div class="skill-cat-title">▸ ART & MEDIA</div>
     <div class="skills-grid">
       <div class="skill-card" style="border-color:var(--pink2);box-shadow:4px 4px 0 var(--pink2)">
         <span class="skill-icon">👾</span>
-        <span class="skill-name" style="color:var(--pink)">PIXEL ART (Aseprite Digital Art)</span>
+        <span class="skill-name" style="color:var(--pink)">PIXEL ART (Aseprite)</span>
         <div class="skill-bar-wrap" style="border-color:var(--pink2)"><div class="skill-bar" style="width:85%;background:var(--pink);animation-delay:0.1s"></div></div>
         <div class="skill-lvl">LVL 85 — COMFORTABLE</div>
       </div>
       <div class="skill-card" style="border-color:var(--pink2);box-shadow:4px 4px 0 var(--pink2)">
         <span class="skill-icon">✨</span>
-        <span class="skill-name" style="color:var(--pink)">VIDEO EDITING (Capcut, Shorts, & Reels)</span>
-        <div class="skill-bar-wrap" style="border-color:var(--pink2)"><div class="skill-bar" style="width:70%;background:var(--pink);animation-delay:0.2s"></div></div>
-        <div class="skill-lvl">LVL 70 — COMFORTABLE</div>
+        <span class="skill-name" style="color:var(--pink)">VIDEO EDITING (CapCut, Canva)</span>
+        <div class="skill-bar-wrap" style="border-color:var(--pink2)"><div class="skill-bar" style="width:80%;background:var(--pink);animation-delay:0.2s"></div></div>
+        <div class="skill-lvl">LVL 80 — EXPERIENCED</div>
       </div>
       <div class="skill-card" style="border-color:var(--pink2);box-shadow:4px 4px 0 var(--pink2)">
-        <span class="skill-icon">🌸</span>
-        <span class="skill-name" style="color:var(--pink)">ILLUSTRATION</span>
-        <div class="skill-bar-wrap" style="border-color:var(--pink2)"><div class="skill-bar" style="width:50%;background:var(--pink);animation-delay:0.3s"></div></div>
-        <div class="skill-lvl">LVL 50 — EQUIPPED</div>
+        <span class="skill-icon">📷</span>
+        <span class="skill-name" style="color:var(--pink)">PHOTOGRAPHY & VIDEO</span>
+        <div class="skill-bar-wrap" style="border-color:var(--pink2)"><div class="skill-bar" style="width:70%;background:var(--pink);animation-delay:0.3s"></div></div>
+        <div class="skill-lvl">LVL 70 — EQUIPPED</div>
       </div>
       <div class="skill-card" style="border-color:var(--pink2);box-shadow:4px 4px 0 var(--pink2)">
-        <span class="skill-icon">🎮</span>
-        <span class="skill-name" style="color:var(--pink)">CREATIVE STUFF</span>
-        <div class="skill-bar-wrap" style="border-color:var(--pink2)"><div class="skill-bar" style="width:70%;background:var(--pink);animation-delay:0.4s"></div></div>
-        <div class="skill-lvl">LVL 70 — LEARNING</div>
+        <span class="skill-icon">📝</span>
+        <span class="skill-name" style="color:var(--pink)">TRANSCRIPTION & QA</span>
+        <div class="skill-bar-wrap" style="border-color:var(--pink2)"><div class="skill-bar" style="width:75%;background:var(--pink);animation-delay:0.4s"></div></div>
+        <div class="skill-lvl">LVL 75 — ACCURATE</div>
       </div>
     </div>
 
-    <div class="skill-cat-title">▸ TECH/Tools</div>
+    <div class="skill-cat-title">▸ TECH & LANGUAGES</div>
     <div class="skills-grid">
       <div class="skill-card" style="border-color:#7c3aed;box-shadow:4px 4px 0 #7c3aed">
         <span class="skill-icon">💻</span>
-        <span class="skill-name" style="color:var(--purple)">HTML / CSS/ Java</span>
-        <div class="skill-bar-wrap" style="border-color:#7c3aed"><div class="skill-bar" style="width:50%;background:var(--purple);animation-delay:0.1s"></div></div>
-        <div class="skill-lvl">LVL 50 — EQUIPPED</div>
+        <span class="skill-name" style="color:var(--purple)">WEB DEV (HTML, CSS, JS, Bootstrap)</span>
+        <div class="skill-bar-wrap" style="border-color:#7c3aed"><div class="skill-bar" style="width:65%;background:var(--purple);animation-delay:0.1s"></div></div>
+        <div class="skill-lvl">LVL 65 — TRAINED</div>
       </div>
       <div class="skill-card" style="border-color:#7c3aed;box-shadow:4px 4px 0 #7c3aed">
         <span class="skill-icon">⚙️</span>
-        <span class="skill-name" style="color:var(--purple)">WORDPRESS</span>
+        <span class="skill-name" style="color:var(--purple)">WORDPRESS & CMS</span>
         <div class="skill-bar-wrap" style="border-color:#7c3aed"><div class="skill-bar" style="width:65%;background:var(--purple);animation-delay:0.2s"></div></div>
         <div class="skill-lvl">LVL 65 — FAMILIAR</div>
       </div>
       <div class="skill-card" style="border-color:#7c3aed;box-shadow:4px 4px 0 #7c3aed">
-        <span class="skill-icon">🔧</span>
-        <span class="skill-name" style="color:var(--purple)">IT MAJOR (Web Dev & Tech Foundations)</span>
-        <div class="skill-bar-wrap" style="border-color:#7c3aed"><div class="skill-bar" style="width:72%;background:var(--purple);animation-delay:0.3s"></div></div>
-        <div class="skill-lvl">LVL 72 — TRAINED</div>
+        <span class="skill-icon">🇰🇭</span>
+        <span class="skill-name" style="color:var(--purple)">KHMER</span>
+        <div class="skill-bar-wrap" style="border-color:#7c3aed"><div class="skill-bar" style="width:100%;background:var(--purple);animation-delay:0.3s"></div></div>
+        <div class="skill-lvl">NATIVE</div>
       </div>
       <div class="skill-card" style="border-color:#7c3aed;box-shadow:4px 4px 0 #7c3aed">
-        <span class="skill-icon">🗺️</span>
-        <span class="skill-name" style="color:var(--purple)">USER FLOWS</span>
-        <div class="skill-bar-wrap" style="border-color:#7c3aed"><div class="skill-bar" style="width:70%;background:var(--purple);animation-delay:0.4s"></div></div>
-        <div class="skill-lvl">LVL 70 — TRAINED</div>
+        <span class="skill-icon">🌐</span>
+        <span class="skill-name" style="color:var(--purple)">ENGLISH</span>
+        <div class="skill-bar-wrap" style="border-color:#7c3aed"><div class="skill-bar" style="width:75%;background:var(--purple);animation-delay:0.4s"></div></div>
+        <div class="skill-lvl">LVL 75 — PROFICIENT</div>
       </div>
     </div>
   </div>
@@ -169,63 +219,66 @@
 <!-- CASE STUDIES -->
 <section id="casestudy">
   <div class="section-header">
-    <h2 class="section-title" style="color:#f8f9fa">UX CASE STUDIES</h2>
+    <h2 class="section-title" style="color:#f8f9fa">UX/UI CASE STUDIES</h2>
     <p class="section-sub">Real problems. Pixel solutions. ✦</p>
   </div>
 
   <div class="cases-grid">
+    <!-- CASE 1: REWARDO -->
     <div class="case-card">
       <div class="case-img">
         <span class="case-tag tag-green">UX + UI</span>
-        <img src="img/prototype.png" alt="prototype" class="case-img-photo">
+        <img src="img/cover-rewardo.jpg" alt="Rewardo Case Study" class="case-img-photo" onerror="this.onerror=null; this.src='img/prototype.png';">
       </div>
       <div class="case-body">
-        <div class="case-title">CASHBACK — Shopping Rewarding App</div>
-        <p class="case-desc">Coming soon...</p>
+        <div class="case-title">Rewardo - Cashback</div>
+        <p class="case-desc">Shopping Rewarding App</p>
         <div class="case-chips">
           <span class="chip">USER RESEARCH</span>
           <span class="chip">WIREFRAMING</span>
           <span class="chip">PROTOTYPE</span>
           <span class="chip">FIGMA</span>
         </div>
-        <a href="case-study.html" class="case-link">▶ VIEW STUDY</a>
+        <a href="case-study-rewardo.html" class="case-link">▶ VIEW STUDY</a>
       </div>
     </div>
 
+    <!-- CASE 2: TAO.KH -->
     <div class="case-card">
       <div class="case-img">
         <span class="case-tag tag-pink">Branding</span>
-        <img src="img/prototype.png" alt="prototype" class="case-img-photo">
+        <img src="img/prototype.png" alt="TAO.KH Prototype" class="case-img-photo" onerror="this.style.display='none'">
       </div>
       <div class="case-body">
-        <div class="case-title">TAO.KH — Purchasing Service Abroad</div>
-        <p class="case-desc">Coming soon...</p>
+        <div class="case-title">TAO.KH — Coming soon...</div>
+        <p class="case-desc">Purchasing Service Abroad</p>
         <div class="case-chips">
           <span class="chip">DASHBOARD</span>
           <span class="chip">DATA VIZ</span>
           <span class="chip">DESIGN SYS</span>
           <span class="chip">A/B TEST</span>
         </div>
-        <a href="case-study.html" class="case-link">▶ VIEW STUDY</a>
+        <a href="#" class="case-link">▶ VIEW STUDY</a>
       </div>
     </div>
 
+    <!-- CASE 3: NEXTSTEP -->
     <div class="case-card">
       <div class="case-img">
-        <span class="case-tag tag-purple">Redesing</span>
-        <img src="img/prototype.png" alt="prototype" class="case-img-photo">
+        <span class="case-tag tag-purple">Redesign</span>
+        <img src="img/prototype.png" alt="NextStep Prototype" class="case-img-photo" onerror="this.style.display='none'">
       </div>
 
       <div class="case-body">
-        <div class="case-title">NextStep — Student Guidane</div>
-        <p class="case-desc">Coming soon...</p>
+        <div class="case-title">NextStep — Coming soon...</div>
+        <p class="case-desc">Student Guidance</p>
         <div class="case-chips">
           <span class="chip">GAMIFICATION</span>
           <span class="chip">RPG UI</span>
           <span class="chip">MOBILE</span>
           <span class="chip">ANIMATION</span>
         </div>
-        <a href="case-study.html" class="case-link">▶ VIEW STUDY</a>
+        <a href="#" class="case-link">▶ VIEW STUDY</a>
       </div>
     </div>
   </div>
@@ -241,77 +294,53 @@
   </div>
 
   <div class="gallery-grid" style="max-width:1100px;margin:0 auto">
-
-    <!-- Gallery item 1: Forest scene -->
     <div class="gallery-item">
-
       <div class="gallery-item">     
        <img src="img/aliencar.png" alt="Pixel Character">     
       </div>
-
-
       <div class="gallery-label">✿ Alien Car</div>
       <div class="gallery-overlay">VIEW ▶</div>
     </div>
 
-    <!-- Gallery item 2: Cat café -->
     <div class="gallery-item">
-
       <div class="gallery-item">     
        <img src="img/lilycat.png" alt="Pixel Character">     
       </div>      
-
       <div class="gallery-label">☕ CAT WITH MOM</div>
       <div class="gallery-overlay">VIEW ▶</div>
     </div>
 
-    <!-- Gallery item 3: Spaceship -->
     <div class="gallery-item">
-
       <div class="gallery-item">     
        <img src="img/happykitty.png" alt="Pixel Character">     
       </div>
-
-
       <div class="gallery-label">🚀 HAPPY KITTEN</div>
       <div class="gallery-overlay">VIEW ▶</div>
     </div>
 
-    <!-- Gallery item 4: Garden -->
     <div class="gallery-item">
-
       <div class="gallery-item">     
        <img src="img/cake.png" alt="Pixel Character">     
       </div>     
-
       <div class="gallery-label">🌸 CAKE</div>
       <div class="gallery-overlay">VIEW ▶</div>
     </div>
 
-    <!-- Gallery item 5: Rainy city -->
     <div class="gallery-item">
- 
       <div class="gallery-item">     
        <img src="img/tree..png" alt="Pixel Character">     
       </div>    
-
       <div class="gallery-label">🌧️ TREE</div>
       <div class="gallery-overlay">VIEW ▶</div>
     </div>
 
-    <!-- Gallery item 6: Potion shop -->
     <div class="gallery-item">
-
       <div class="gallery-item">     
        <img src="img/plants.png" alt="Pixel Character">     
       </div>    
-
-
-
       <div class="gallery-label">🧪 PLANTS</div>
       <div class="gallery-overlay">VIEW ▶</div>
     </div>
-
   </div>
 </section>
 
@@ -325,13 +354,7 @@
       <p class="section-sub">Let's make something fun together ✦</p>
     </div>
     <span class="contact-pixel-art">
-      <!-- Little pixel envelope -->
       <div class="mailbox-art reveal">📮</div>
-
-        <!-- Stars on envelope -->
-        <rect x="4" y="16" width="2" height="2" fill="#f472b6" opacity="0.6"/>
-        <rect x="24" y="16" width="2" height="2" fill="#4ade80" opacity="0.6"/>
-      </svg>
     </span>
     <p class="contact-msg">Got a cool project?✿ </p>
     <p class="contact-msg">Submit here or email us directly: umkentola@gmail.com</p>
@@ -341,15 +364,15 @@
 
       <div class="form-group">
         <label class="form-label" for="name">YOUR NAME</label>
-        <input class="form-input" id="name" type="text" placeholder="Player One..."/>
+        <input class="form-input" id="name" name="name" type="text" placeholder="Player One..." required/>
       </div>
       <div class="form-group">
         <label class="form-label" for="email">EMAIL</label>
-        <input class="form-input" id="email" type="email" placeholder="you@example.com"/>
+        <input class="form-input" id="email" name="email" type="email" placeholder="you@example.com" required/>
       </div>
       <div class="form-group">
         <label class="form-label" for="msg">MESSAGE</label>
-        <textarea class="form-textarea" id="msg" placeholder="Tell me about your quest..."></textarea>
+        <textarea class="form-textarea" id="msg" name="message" placeholder="Tell me about your quest..." required></textarea>
       </div>
       <button type="submit" class="btn-pixel btn-green" style="align-self:flex-start">▶ SEND MESSAGE</button>
     </form>
@@ -390,48 +413,43 @@
   }
   type();
 
-// PASTE THIS NEW BLOCK HERE:
-function handleSubmit(e) {
-  e.preventDefault();
-  const form = e.target;
-  const btn = form.querySelector('button');
-  
-  // 1. Disable the button so they can't click it twice
-  btn.disabled = true;
-  btn.textContent = '⏳ SENDING...';
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button');
+    
+    btn.disabled = true;
+    btn.textContent = '⏳ SENDING...';
 
-  // 2. Send the data to Web3Forms in the background
-  fetch(form.action, {
-    method: form.method,
-    body: new FormData(form),
-    headers: {
-      'Accept': 'application/json'
-    }
-  })
-  .then(response => {
-    if (response.ok) {
-      // 3. If it successfully sends, show the success state
-      btn.textContent = '✓ SENT!';
-      btn.style.color = 'var(--green)';
-      btn.style.borderColor = 'var(--green)';
-      form.reset(); // This clears out the text fields
-    } else {
+    fetch(form.action, {
+      method: form.method,
+      body: new FormData(form),
+      headers: {
+        'Accept': 'application/json'
+      }
+    })
+    .then(response => {
+      if (response.ok) {
+        btn.textContent = '✓ SENT!';
+        btn.style.color = 'var(--green)';
+        btn.style.borderColor = 'var(--green)';
+        form.reset();
+      } else {
+        btn.textContent = '❌ ERROR';
+      }
+    })
+    .catch(error => {
       btn.textContent = '❌ ERROR';
-    }
-  })
-  .catch(error => {
-    btn.textContent = '❌ ERROR';
-  })
-  .finally(() => {
-    // 4. Wait 3 seconds, then reset the button back to normal
-    setTimeout(() => { 
-      btn.disabled = false;
-      btn.textContent = '▶ SEND MESSAGE'; 
-      btn.style.color = '';        
-      btn.style.borderColor = '';
-    }, 3000);
-  });
-}
+    })
+    .finally(() => {
+      setTimeout(() => { 
+        btn.disabled = false;
+        btn.textContent = '▶ SEND MESSAGE'; 
+        btn.style.color = '';        
+        btn.style.borderColor = '';
+      }, 3000);
+    });
+  }
 
   // Scroll animations for skill bars
   const observer = new IntersectionObserver((entries) => {

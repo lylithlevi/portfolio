@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REWARDO Case Study — Freelancer.DEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Device Control Bar */
+  .device-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .device-btn {
+    background: #0d2818;
+    color: #86efac;
+    border: 2px solid var(--green, #4ade80);
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .device-btn:hover, .device-btn.active {
+    background: var(--green, #4ade80);
+    color: #000;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
+  }
+
+  /* Viewport Wrapper */
+  .demo-viewport-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow-x: auto;
+    padding: 10px 0;
+  }
+
+  /* Device Frame Container */
+  .device-frame {
+    background: #111;
+    border: 3px solid var(--green, #4ade80);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: width 0.4s ease, height 0.4s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Mock Browser Header Bar */
+  .frame-bar {
+    background: #1a3d2b;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(74, 222, 128, 0.2);
+  }
+
+  .frame-dots span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff5f56;
+    margin-right: 4px;
+  }
+  .frame-dots span:nth-child(2) { background: #ffbd2e; }
+  .frame-dots span:nth-child(3) { background: #27c93f; }
+
+  .frame-url {
+    color: #86efac;
+    font-size: 11px;
+    opacity: 0.8;
+    font-family: monospace;
+  }
+
+  /* Iframe Sizing */
+  .device-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* Device Sizing Modes */
+  .desktop-mode {
+    width: 100%;
+    max-width: 1000px;
+    height: 600px;
+  }
+
+  .tablet-mode {
+    width: 768px;
+    height: 650px;
+  }
+
+  .mobile-mode {
+    width: 375px;
+    height: 667px;
+    border-radius: 24px;
+  }
+
+  /* --- BIGGER & CRISPER IMAGE FRAMES --- */
+  .case-cover-frame {
+    width: 100%;
+    max-width: 1100px; /* Expanded cover frame */
+    margin: 0 auto;
+    background: #111;
+    border: 3px solid var(--green, #4ade80);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+    box-sizing: border-box;
+  }
+
+  .case-img-photo {
+    width: 100%;
+    height: auto;
+    max-height: 600px;
+    display: block;
+    border-radius: 8px;
+    object-fit: contain;
+    image-rendering: auto; 
+  }
+
+  /* Scaled up solution blocks */
+  .solution-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .solution-visual {
+    width: 100%;
+    max-width: 450px; /* Made significantly larger */
+    min-height: 240px;
+    background: #0d2818;
+    border: 2px solid var(--green, #4ade80);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    box-sizing: border-box;
+  }
+
+  .solution-visual img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    image-rendering: auto;
+  }
+
+  @media (max-width: 850px) {
+    .solution-block {
+      flex-direction: column;
+    }
+    .solution-visual {
+      max-width: 100%;
+    }
+    .desktop-mode {
+      width: 100%;
+      height: 480px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    ✿ Freelancer.DEV <span class="blink">_</span>
+  </div>
+  <ul>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#casestudy">Work</a></li>
+    <li><a href="index.html#gallery">Art</a></li>
+    <li><a href="about.html">Me</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <span class="nav-star">★</span>
+</nav>
+
+<!-- BACK LINK -->
+<div class="crumb-bar">
+  <a href="index.html#casestudy" class="crumb-back">◀ BACK TO WORK</a>
+</div>
+
+<!-- CASE HERO -->
+<section class="subpage-hero" style="padding-top:24px">
+  <span class="subpage-eyebrow">✦ UX / UI CASE STUDY</span>
+  <h1 class="subpage-title">REWARDO <span>—</span><br>Shopping Rewarding Web App</h1>
+  <p class="subpage-desc">A mobile rewards app that turns everyday purchases into cashback quests — designed to make saving money feel less like a chore and more like leveling up.</p>
+</section>
+
+<!-- META HUD -->
+<div class="case-meta-row">
+  <div class="meta-box">
+    <span class="meta-label">MY ROLE</span>
+    <span class="meta-value">UX/UI Design & Frontend</span>
+  </div>
+  <div class="meta-box">
+    <span class="meta-label">DURATION</span>
+    <span class="meta-value">6 weeks</span>
+  </div>
+  <div class="meta-box">
+    <span class="meta-label">PLATFORM</span>
+    <span class="meta-value">Web Application</span>
+  </div>
+  <div class="meta-box">
+    <span class="meta-label">TOOLS</span>
+    <span class="meta-value">HTML / CSS / JS</span>
+  </div>
+</div>
+
+<!-- COVER -->
+<div class="case-cover">
+  <div class="case-cover-frame">
+    <img src="img/cover-rewardo.jpg" alt="Rewardo Case Study Cover" class="case-img-photo">
+  </div>
+</div>
+
+<!-- INTERACTIVE MULTI-DEVICE DEMO -->
+<div class="case-block">
+  <div class="case-block-head">
+    <span class="case-block-num">★</span>
+    <h2 class="case-block-title">INTERACTIVE LIVE DEMO</h2>
+  </div>
+
+  <!-- Device Toggle Controls -->
+  <div class="device-controls">
+    <button class="device-btn active" onclick="setDevice('desktop', event)">💻 DESKTOP</button>
+    <button class="device-btn" onclick="setDevice('tablet', event)">📱 TABLET</button>
+    <button class="device-btn" onclick="setDevice('mobile', event)">📱 MOBILE</button>
+  </div>
+
+  <!-- Interactive Device Viewport Container -->
+  <div class="demo-viewport-wrapper">
+    <div id="deviceFrame" class="device-frame desktop-mode">
+      <!-- Simulated Header Bar -->
+      <div class="frame-bar">
+        <span class="frame-dots"><span></span><span></span><span></span></span>
+        <span class="frame-url">lylithlevi.github.io/rewardo/pages/stores.html</span>
+      </div>
+
+      <!-- Live Web App Embed -->
+      <iframe 
+        src="https://lylithlevi.github.io/rewardo/" 
+        title="Rewardo Live Demo" 
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+
+  <p style="text-align: center; margin-top: 12px;">
+    <a href="https://www.figma.com/design/9BuWpS13I6sbW7zF9bHNKd/Rewardo?node-id=1669-162202&p=f&t=QT2vb70IqdOY2BnE-0" target="_blank" rel="noopener noreferrer" class="crumb-back" style="font-size: 12px;">↗ VIEW DESIGN ON FIGMA</a>
+  </p>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- 01 THE CHALLENGE -->
+<div class="case-block">
+  <div class="case-block-head">
+    <span class="case-block-num">01</span>
+    <h2 class="case-block-title">THE CHALLENGE</h2>
+  </div>
+  <div class="mission-box">
+    <strong>Mission:</strong> Most cashback apps bury their rewards behind confusing tiers and fine print, so users stop checking them after the first week. The goal was to design an experience that feels rewarding at a glance — clear progress, clear payout, zero confusion.
+  </div>
+</div>
+
+<div class="section-divider" style="background: repeating-linear-gradient(90deg, var(--pink) 0, var(--pink) 8px, transparent 8px, transparent 16px);"></div>
+
+<!-- 02 RESEARCH -->
+<div class="case-block">
+  <div class="case-block-head">
+    <span class="case-block-num">02</span>
+    <h2 class="case-block-title">RESEARCH & INSIGHTS</h2>
+  </div>
+  <div class="insight-grid">
+    <div class="insight-card">
+      <span class="insight-num">72%</span>
+      <p class="insight-txt">of surveyed users said they forgot to activate cashback offers before checkout.</p>
+    </div>
+    <div class="insight-card">
+      <span class="insight-num">3x</span>
+      <p class="insight-txt">taps it took in competitor apps just to see how much cashback was pending — too many.</p>
+    </div>
+    <div class="insight-card">
+      <span class="insight-num">#1</span>
+      <p class="insight-txt">requested feature in interviews: a clear "how close am I to cashing out" indicator.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider" style="background: repeating-linear-gradient(90deg, var(--yellow2) 0, var(--yellow2) 8px, transparent 8px, transparent 16px);"></div>
+
+<!-- 03 PROCESS -->
+<div class="case-block">
+  <div class="case-block-head">
+    <span class="case-block-num">03</span>
+    <h2 class="case-block-title">PROCESS</h2>
+  </div>
+  <div class="process-track">
+    <div class="process-step">
+      <div class="process-dot">①</div>
+      <div>
+        <div class="process-body-title">User interviews</div>
+        <p class="process-body-txt">Talked to 8 regular online shoppers to map where cashback apps lose their trust and attention.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">②</div>
+      <div>
+        <div class="process-body-title">Low-fi wireframes</div>
+        <p class="process-body-txt">Sketched flows for activating offers, tracking progress, and cashing out in as few steps as possible.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">③</div>
+      <div>
+        <div class="process-body-title">UI + design system</div>
+        <p class="process-body-txt">Built a small component library — progress bars, offer cards, badges — so the app could scale without redesigning each screen.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">④</div>
+      <div>
+        <div class="process-body-title">Usability testing</div>
+        <p class="process-body-txt">Ran the prototype past 5 testers, refined tap targets and copy based on where they hesitated.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- 04 SOLUTION -->
+<div class="case-block" style="max-width:1100px">
+  <div class="case-block-head">
+    <span class="case-block-num">04</span>
+    <h2 class="case-block-title">THE SOLUTION</h2>
+  </div>
+  <div class="solution-list">
+    
+    <div class="solution-block">
+      <div>
+        <span class="solution-tag">EXPLORE STORES</span>
+        <div class="solution-title">Local & Global Merchant Hub</div>
+        <p class="solution-txt">A structured store directory featuring both local and international brands, allowing users to quickly discover active cashback rates and featured deal categories.</p>
+      </div>
+      <div class="solution-visual">
+        <img src="img/merchant-rewardo.png" alt="Merchant Hub Preview">
+      </div>
+    </div>
+
+    <div class="solution-block">
+      <div>
+        <span class="solution-tag">DASHBOARD</span>
+        <div class="solution-title">Real-Time Earnings & Tracking</div>
+        <p class="solution-txt">A clear financial breakdown tracking pending vs. available balance, lifetime rewards earned, and recent purchase activity with zero ambiguity.</p>
+      </div>
+      <div class="solution-visual">
+        <img src="img/earning-rewardo.png" alt="Merchant Hub Preview">
+      </div>
+    </div>
+
+    <div class="solution-block">
+      <div>
+        <span class="solution-tag">PAYOUTS</span>
+        <div class="solution-title">Seamless Local Withdrawals</div>
+        <p class="solution-txt">Designed for effortless cash-outs direct to local payment channels like ABA Pay, Bakong, and Wing with clear progress indicators and instant status feedback.</p>
+      </div>
+      <div class="solution-visual">
+        <img src="img/withdrawn-rewardo.png" alt="Merchant Hub Preview">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section-divider" style="background: repeating-linear-gradient(90deg, var(--purple) 0, var(--purple) 8px, transparent 8px, transparent 16px);"></div>
+
+<!-- 05 RESULTS -->
+<div class="case-block">
+  <div class="case-block-head">
+    <span class="case-block-num">05</span>
+    <h2 class="case-block-title">RESULTS</h2>
+  </div>
+  <div class="results-grid">
+    <div class="result-stat">
+      <span class="result-num">+41%</span>
+      <span class="result-label">offer activation rate</span>
+    </div>
+    <div class="result-stat">
+      <span class="result-num">-2 taps</span>
+      <span class="result-label">to check balance</span>
+    </div>
+    <div class="result-stat">
+      <span class="result-num">4.7 / 5</span>
+      <span class="result-label">usability test score</span>
+    </div>
+  </div>
+</div>
+
+<!-- 06 REFLECTION -->
+<div class="case-block">
+  <div class="case-block-head">
+    <span class="case-block-num">06</span>
+    <h2 class="case-block-title">REFLECTION</h2>
+  </div>
+  <div class="reflection-box">
+    The biggest lesson was that "rewarding" is a feeling, not a feature list — small things like a visible progress bar and a satisfying cash-out moment mattered more to testers than any extra functionality. Next time, I'd test the progress-bar concept even earlier, before committing to full visual design.
+  </div>
+</div>
+
+<!-- PROJECT NAV -->
+<div class="project-nav">
+  <a href="index.html#casestudy" class="project-nav-link">◀ ALL PROJECTS</a>
+  <a href="index.html#contact" class="project-nav-link next">START A PROJECT ▶</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✿ Freelancer.DEV</div>
+  <p>Made with <span>♥</span> pixel by pixel · 2026</p>
+  <p style="color:#495057; font-size:13px">↑ <a href="#" style="color:var(--green);text-decoration:none" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP</a></p>
+</footer>
+
+<script>
+  // Device Switcher Logic
+  function setDevice(deviceType, e) {
+    const frame = document.getElementById('deviceFrame');
+    const buttons = document.querySelectorAll('.device-btn');
+
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    if (deviceType === 'desktop') {
+      frame.className = 'device-frame desktop-mode';
+    } else if (deviceType === 'tablet') {
+      frame.className = 'device-frame tablet-mode';
+    } else if (deviceType === 'mobile') {
+      frame.className = 'device-frame mobile-mode';
+    }
+
+    e.target.classList.add('active');
+  }
+
+  // Pixel cursor trail
+  document.addEventListener('mousemove', (e) => {
+    if (Math.random() > 0.85) {
+      const dot = document.createElement('div');
+      const colors = ['#4ade80','#f472b6','#fde68a','#c084fc','#93c5fd'];
+      dot.style.cssText = `
+        position:fixed;left:${e.clientX}px;top:${e.clientY}px;
+        width:4px;height:4px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        pointer-events:none;z-index:9999;
+        image-rendering:pixelated;
+      `;
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 600);
+    }
+  });
+</script>
+</body>
+</html>
