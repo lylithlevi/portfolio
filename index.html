@@ -6,60 +6,6 @@
 <title>Freelancer✿</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<style>
-  /* Fixed Sharp Rendering & Crisp Framing for Case Studies */
-  .case-img {
-    position: relative;
-    width: 100%;
-    height: 220px;
-    background: #111827;
-    overflow: hidden;
-    border: 3px solid #1e293b;
-    box-shadow: inset 0 0 0 2px #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .case-img-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    image-rendering: pixelated;
-    image-rendering: -moz-crisp-edges;
-    image-rendering: crisp-edges;
-    -ms-interpolation-mode: nearest-neighbor;
-    display: block;
-  }
-
-  /* Fallback placeholder if local image fails to load */
-  .case-placeholder {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: var(--pink, #f472b6);
-    font-family: 'Press Start 2P', monospace;
-    font-size: 12px;
-    gap: 10px;
-  }
-
-  .case-card {
-    border: 3px solid #334155;
-    box-shadow: 4px 4px 0px #000;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    background: #18181b;
-  }
-
-  .case-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 6px 6px 0px var(--green, #4ade80);
-  }
-</style>
 </head>
 <body>
 
@@ -262,23 +208,23 @@
       </div>
     </div>
 
-    <!-- CASE 3: NEXTSTEP -->
+    <!-- CASE 3: Super -->
     <div class="case-card">
       <div class="case-img">
-        <span class="case-tag tag-purple">Redesign</span>
-        <img src="img/prototype.png" alt="NextStep Prototype" class="case-img-photo" onerror="this.style.display='none'">
+        <span class="case-tag tag-purple">Iterative Case Study</span>
+        <img src="img/superdelivery.png" alt="Super Deliver App" class="case-img-photo" onerror="this.style.display='none'">
       </div>
 
       <div class="case-body">
-        <div class="case-title">NextStep — Coming soon...</div>
-        <p class="case-desc">Student Guidance</p>
+        <div class="case-title">Super Delivery App — V2 Refinement & Usability Iteration</div>
+        <p class="case-desc">Food Delivery App</p>
         <div class="case-chips">
-          <span class="chip">GAMIFICATION</span>
-          <span class="chip">RPG UI</span>
+          <span class="chip">FIGMA</span>
+          <span class="chip">Android/iOS</span>
           <span class="chip">MOBILE</span>
-          <span class="chip">ANIMATION</span>
+          <span class="chip">SOLUTION</span>
         </div>
-        <a href="#" class="case-link">▶ VIEW STUDY</a>
+        <a href="case-study-super.html" class="case-link">▶ VIEW STUDY</a>
       </div>
     </div>
   </div>
@@ -326,7 +272,7 @@
       <div class="gallery-overlay">VIEW ▶</div>
     </div>
 
-    <div class="gallery-item">
+    <!-- <div class="gallery-item">
       <div class="gallery-item">     
        <img src="img/tree..png" alt="Pixel Character">     
       </div>    
@@ -340,7 +286,7 @@
       </div>    
       <div class="gallery-label">🧪 PLANTS</div>
       <div class="gallery-overlay">VIEW ▶</div>
-    </div>
+    </div> -->
   </div>
 </section>
 
@@ -359,23 +305,27 @@
     <p class="contact-msg">Got a cool project?✿ </p>
     <p class="contact-msg">Submit here or email us directly: umkentola@gmail.com</p>
 
-    <form class="contact-form" onsubmit="handleSubmit(event)" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="b0a2600a-07d8-4446-97d2-9f83101fa5c6"> 
+<form class="contact-form" onsubmit="handleSubmit(event)" action="https://api.web3forms.com/submit" method="POST">
+  <!-- Replace with your actual Access Key -->
+  <input type="hidden" name="access_key" value="b0a2600a-07d8-4446-97d2-9f83101fa5c6">
 
-      <div class="form-group">
-        <label class="form-label" for="name">YOUR NAME</label>
-        <input class="form-input" id="name" name="name" type="text" placeholder="Player One..." required/>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="email">EMAIL</label>
-        <input class="form-input" id="email" name="email" type="email" placeholder="you@example.com" required/>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="msg">MESSAGE</label>
-        <textarea class="form-textarea" id="msg" name="message" placeholder="Tell me about your quest..." required></textarea>
-      </div>
-      <button type="submit" class="btn-pixel btn-green" style="align-self:flex-start">▶ SEND MESSAGE</button>
-    </form>
+  <div class="form-group">
+    <label class="form-label" for="name">YOUR NAME</label>
+    <input class="form-input" id="name" name="name" type="text" placeholder="Player One..." required/>
+  </div>
+  
+  <div class="form-group">
+    <label class="form-label" for="email">EMAIL</label>
+    <input class="form-input" id="email" name="email" type="email" placeholder="you@example.com" required/>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="msg">MESSAGE</label>
+    <textarea class="form-textarea" id="msg" name="message" placeholder="Tell me about your quest..." required></textarea>
+  </div>
+
+  <button type="submit" class="btn-pixel btn-green" style="align-self:flex-start">▶ SEND MESSAGE</button>
+</form>
 
     <div class="socials">
       <a href="https://www.pinterest.com/umkentola/" class="social-btn s-tw">✦ PINTEREST</a>
@@ -413,43 +363,52 @@
   }
   type();
 
-  function handleSubmit(e) {
-    e.preventDefault();
-    const form = e.target;
-    const btn = form.querySelector('button');
-    
-    btn.disabled = true;
-    btn.textContent = '⏳ SENDING...';
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button');
+  
+  btn.disabled = true;
+  btn.textContent = '⏳ SENDING...';
 
-    fetch(form.action, {
-      method: form.method,
-      body: new FormData(form),
-      headers: {
-        'Accept': 'application/json'
-      }
-    })
-    .then(response => {
-      if (response.ok) {
-        btn.textContent = '✓ SENT!';
-        btn.style.color = 'var(--green)';
-        btn.style.borderColor = 'var(--green)';
-        form.reset();
-      } else {
-        btn.textContent = '❌ ERROR';
-      }
-    })
-    .catch(error => {
+  // Convert Form Data into JSON object so Web3Forms parses all text fields
+  const formData = new FormData(form);
+  const object = Object.fromEntries(formData);
+  const json = JSON.stringify(object);
+
+  fetch(form.action, {
+    method: form.method,
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: json
+  })
+  .then(async (response) => {
+    let res = await response.json();
+    if (response.status === 200) {
+      btn.textContent = '✓ SENT!';
+      btn.style.color = 'var(--green)';
+      btn.style.borderColor = 'var(--green)';
+      form.reset();
+    } else {
       btn.textContent = '❌ ERROR';
-    })
-    .finally(() => {
-      setTimeout(() => { 
-        btn.disabled = false;
-        btn.textContent = '▶ SEND MESSAGE'; 
-        btn.style.color = '';        
-        btn.style.borderColor = '';
-      }, 3000);
-    });
-  }
+      console.log(res);
+    }
+  })
+  .catch(error => {
+    console.log(error);
+    btn.textContent = '❌ ERROR';
+  })
+  .finally(() => {
+    setTimeout(() => { 
+      btn.disabled = false;
+      btn.textContent = '▶ SEND MESSAGE'; 
+      btn.style.color = '';        
+      btn.style.borderColor = '';
+    }, 3000);
+  });
+}
 
   // Scroll animations for skill bars
   const observer = new IntersectionObserver((entries) => {

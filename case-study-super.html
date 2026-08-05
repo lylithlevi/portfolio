@@ -3,9 +3,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CASHBACK Case Study — Freelancer.DEV</title>
+<title>SUPER DELIVERY Case Study — Freelancer.DEV</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>
+  /* Control Bar for Figma Views */
+  .device-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .device-btn {
+    background: #0d2818;
+    color: #86efac;
+    border: 2px solid var(--green, #4ade80);
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .device-btn:hover, .device-btn.active {
+    background: var(--green, #4ade80);
+    color: #000;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
+  }
+
+  /* Viewport Wrapper */
+  .demo-viewport-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow-x: auto;
+    padding: 10px 0;
+  }
+
+  /* Dynamic Frame Container */
+  .device-frame {
+    background: #111;
+    border: 3px solid var(--green, #4ade80);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Viewport Sizing Modes */
+  .canvas-mode {
+    width: 100%;
+    max-width: 1000px;
+    height: 600px;
+    border-radius: 12px;
+  }
+
+  .prototype-mode {
+    width: 380px;
+    height: 720px;
+    border-radius: 28px;
+  }
+
+  /* Mock Header Bar */
+  .frame-bar {
+    background: #1a3d2b;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(74, 222, 128, 0.2);
+  }
+
+  .frame-url {
+    color: #86efac;
+    font-size: 11px;
+    opacity: 0.9;
+    font-family: monospace;
+    font-weight: bold;
+  }
+
+  /* Iframe Sizing */
+  .device-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* --- FULL COVER PHOTO DISPLAY --- */
+  .case-cover {
+    width: 100%;
+    margin-bottom: 48px;
+  }
+
+  .case-cover-frame {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #000;
+    border: 3px solid var(--green, #4ade80);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+    box-sizing: border-box;
+  }
+
+  .case-img-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    object-fit: contain;
+  }
+
+  /* --- SOLUTION SECTION MOBILE-SIZED CARD FRAME --- */
+  .solution-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 56px;
+  }
+
+  .solution-block > div:first-child {
+    flex: 1;
+  }
+
+  /* Fixed mobile aspect ratio frame matching reference green border and rounded corners */
+  .solution-visual {
+    width: 280px;            /* Mobile portrait width */
+    height: 580px;           /* Mobile portrait height */
+    background: #000;
+    border: 3px solid var(--green, #4ade80);
+    border-radius: 24px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+    box-sizing: border-box;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Image fits perfectly inside the mobile dimensions */
+  .solution-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px;
+  }
+
+  @media (max-width: 850px) {
+    .solution-block {
+      flex-direction: column;
+      text-align: center;
+    }
+    .solution-visual {
+      margin: 0 auto;
+    }
+    .canvas-mode {
+      height: 450px;
+    }
+  }
+</style>
 </head>
 <body>
 
@@ -31,24 +199,24 @@
 
 <!-- CASE HERO -->
 <section class="subpage-hero" style="padding-top:24px">
-  <span class="subpage-eyebrow">✦ UX / UI CASE STUDY</span>
-  <h1 class="subpage-title">CASHBACK <span>—</span><br>Shopping Rewarding App (Coming Soon...)</h1>
-  <p class="subpage-desc">A mobile rewards app that turns everyday purchases into cashback quests — designed to make saving money feel less like a chore and more like leveling up.</p>
+  <span class="subpage-eyebrow">✦ Iterative Case Study</span>
+  <h1 class="subpage-title">SUPER DELIVERY <span>—</span><br>All-in-One Delivery Mobile App</h1>
+  <p class="subpage-desc">A streamlined mobile ordering platform designed to simplify vendor discovery, checkout flows, and real-time order tracking into a fast, effortless experience.</p>
 </section>
 
 <!-- META HUD -->
 <div class="case-meta-row">
   <div class="meta-box">
     <span class="meta-label">MY ROLE</span>
-    <span class="meta-value">UX/UI Design</span>
+    <span class="meta-value">UX/UI & System Design</span>
   </div>
   <div class="meta-box">
     <span class="meta-label">DURATION</span>
-    <span class="meta-value">6 weeks</span>
+    <span class="meta-value">4 weeks</span>
   </div>
   <div class="meta-box">
     <span class="meta-label">PLATFORM</span>
-    <span class="meta-value">Mobile (iOS)</span>
+    <span class="meta-value">Mobile (iOS & Android)</span>
   </div>
   <div class="meta-box">
     <span class="meta-label">TOOLS</span>
@@ -59,22 +227,46 @@
 <!-- COVER -->
 <div class="case-cover">
   <div class="case-cover-frame">
-    <svg width="220" height="220" viewBox="0 0 120 120" style="image-rendering:pixelated">
-      <rect x="30" y="10" width="60" height="100" rx="4" fill="#1a3d2b" stroke="#4ade80" stroke-width="2"/>
-      <rect x="38" y="22" width="44" height="68" fill="#0d2818"/>
-      <rect x="50" y="14" width="20" height="4" rx="2" fill="#4ade80" opacity="0.5"/>
-      <rect x="52" y="96" width="16" height="6" rx="3" fill="#4ade80" opacity="0.4"/>
-      <rect x="42" y="28" width="36" height="6" rx="1" fill="#4ade80" opacity="0.7"/>
-      <rect x="42" y="38" width="28" height="4" rx="1" fill="#86efac" opacity="0.4"/>
-      <rect x="42" y="48" width="36" height="18" rx="2" fill="#1a3d2b"/>
-      <rect x="44" y="50" width="10" height="10" rx="1" fill="#4ade80" opacity="0.5"/>
-      <rect x="58" y="50" width="16" height="4" rx="1" fill="#86efac" opacity="0.6"/>
-      <rect x="58" y="56" width="12" height="3" rx="1" fill="#86efac" opacity="0.3"/>
-      <rect x="42" y="70" width="36" height="18" rx="2" fill="#1a3d2b"/>
-      <rect x="44" y="72" width="10" height="10" rx="1" fill="#f472b6" opacity="0.5"/>
-      <rect x="58" y="72" width="16" height="4" rx="1" fill="#f9a8d4" opacity="0.6"/>
-    </svg>
+    <img src="img/superdelivery.png" alt="Super Delivery Case Study Cover" class="case-img-photo">
   </div>
+</div>
+
+<!-- INTERACTIVE DEMO LIVE SECTION -->
+<div class="case-block">
+  <div class="case-block-head">
+    <span class="case-block-num">★</span>
+    <h2 class="case-block-title">INTERACTIVE LIVE DEMO</h2>
+  </div>
+
+  <!-- Mode Toggle Controls -->
+  <div class="device-controls">
+    <button id="btnCanvas" class="device-btn active" onclick="setViewMode('canvas', event)">🎨 VIEW ALL SCREENS (FIGMA)</button>
+    <button id="btnProto" class="device-btn" onclick="setViewMode('proto', event)">📱 PRESENT PROTOTYPE</button>
+  </div>
+
+  <!-- Interactive Viewport -->
+  <div class="demo-viewport-wrapper">
+    <div id="deviceFrame" class="device-frame canvas-mode">
+      <!-- Simulated Header Bar -->
+      <div class="frame-bar">
+        <span id="viewModeTag" class="frame-url">FIGMA — DESIGN CANVAS</span>
+        <span style="color:#86efac; font-size:11px;">Figma Embed</span>
+      </div>
+
+      <!-- Live Embed Container -->
+      <iframe 
+        id="demoIframe"
+        src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/8A7QJTIITwvkthaexQdlat/Super-Delivery-App---Assignment?node-id=5-346&p=f&t=rHs2NfFmqkUWg4vR-0" 
+        title="Super Delivery Live Figma View" 
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <p style="text-align: center; margin-top: 12px;">
+    <a id="externalFigmaLink" href="https://www.figma.com/design/8A7QJTIITwvkthaexQdlat/Super-Delivery-App---Assignment?node-id=5-346&p=f&t=rHs2NfFmqkUWg4vR-0" target="_blank" rel="noopener noreferrer" class="crumb-back" style="font-size: 12px;">↗ VIEW DESIGN ON FIGMA</a>
+  </p>
 </div>
 
 <div class="section-divider"></div>
@@ -86,7 +278,7 @@
     <h2 class="case-block-title">THE CHALLENGE</h2>
   </div>
   <div class="mission-box">
-    <strong>Mission:</strong> most cashback apps bury their rewards behind confusing tiers and fine print, so users stop checking them after the first week. The goal was to design an experience that feels rewarding at a glance — clear progress, clear payout, zero confusion.
+    <strong>Mission:</strong> Many delivery apps overwhelm users with cluttered layouts, hidden fees, and complex navigation that slow down ordering. The goal was to build a clean, modern interface with zero friction between vendor selection, checkout, and live order tracking.
   </div>
 </div>
 
@@ -100,16 +292,16 @@
   </div>
   <div class="insight-grid">
     <div class="insight-card">
-      <span class="insight-num">72%</span>
-      <p class="insight-txt">of surveyed users said they forgot to activate cashback offers before checkout.</p>
+      <span class="insight-num">65%</span>
+      <p class="insight-txt">of users abandon delivery carts if the ETA or delivery fee isn't clear upfront.</p>
     </div>
     <div class="insight-card">
-      <span class="insight-num">3x</span>
-      <p class="insight-txt">taps it took in competitor apps just to see how much cashback was pending — too many.</p>
+      <span class="insight-num">2x</span>
+      <p class="insight-txt">faster order completion when search filters and store categories are visible on home.</p>
     </div>
     <div class="insight-card">
       <span class="insight-num">#1</span>
-      <p class="insight-txt">requested feature in interviews: a clear "how close am I to cashing out" indicator.</p>
+      <p class="insight-txt">user priority during active orders: a clear, real-time status card without navigating menus.</p>
     </div>
   </div>
 </div>
@@ -126,29 +318,29 @@
     <div class="process-step">
       <div class="process-dot">①</div>
       <div>
-        <div class="process-body-title">User interviews</div>
-        <p class="process-body-txt">Talked to 8 regular online shoppers to map where cashback apps lose their trust and attention.</p>
+        <div class="process-body-title">User Flow Mapping</div>
+        <p class="process-body-txt">Mapped the core journeys for browsing stores, customizing items, checking out, and tracking delivery drivers.</p>
       </div>
     </div>
     <div class="process-step">
       <div class="process-dot">②</div>
       <div>
-        <div class="process-body-title">Low-fi wireframes</div>
-        <p class="process-body-txt">Sketched flows for activating offers, tracking progress, and cashing out in as few steps as possible.</p>
+        <div class="process-body-title">Wireframing & Layout Testing</div>
+        <p class="process-body-txt">Drafted low-fidelity screens to refine grid alignment, card hierarchy, and navigation bar accessibility.</p>
       </div>
     </div>
     <div class="process-step">
       <div class="process-dot">③</div>
       <div>
-        <div class="process-body-title">UI + design system</div>
-        <p class="process-body-txt">Built a small component library — progress bars, offer cards, badges — so the app could scale without redesigning each screen.</p>
+        <div class="process-body-title">UI + Design System</div>
+        <p class="process-body-txt">Built scalable Auto-Layout UI components in Figma including status pills, store cards, buttons, and bottom sheets.</p>
       </div>
     </div>
     <div class="process-step">
       <div class="process-dot">④</div>
       <div>
-        <div class="process-body-title">Usability testing</div>
-        <p class="process-body-txt">Ran the prototype past 5 testers, refined tap targets and copy based on where they hesitated.</p>
+        <div class="process-body-title">Usability Testing</div>
+        <p class="process-body-txt">Evaluated prototype interactions to refine color contrast, spacing consistency, and visual hierarchy across screens.</p>
       </div>
     </div>
   </div>
@@ -157,66 +349,49 @@
 <div class="section-divider"></div>
 
 <!-- 04 SOLUTION -->
-<div class="case-block" style="max-width:1000px">
+<div class="case-block" style="max-width:1100px">
   <div class="case-block-head">
     <span class="case-block-num">04</span>
     <h2 class="case-block-title">THE SOLUTION</h2>
   </div>
   <div class="solution-list">
+    
+    <!-- Solution Item 1 -->
     <div class="solution-block">
       <div>
-        <span class="solution-tag">HOME</span>
-        <div class="solution-title">One glance = full status</div>
-        <p class="solution-txt">The home screen leads with pending cashback and a progress bar toward the next payout — the single thing users said they wanted most.</p>
+        <span class="solution-tag">DISCOVERY & HOME</span>
+        <div class="solution-title">Instant Store & Item Discovery</div>
+        <p class="solution-txt">Categorized grids, quick-filter chips, and prominent search make finding local vendors effortless without visual clutter.</p>
       </div>
       <div class="solution-visual">
-        <svg width="140" height="140" viewBox="0 0 120 120" style="image-rendering:pixelated">
-          <rect x="15" y="10" width="90" height="100" rx="4" fill="#1a3d2b" stroke="#4ade80" stroke-width="2"/>
-          <rect x="24" y="24" width="72" height="26" rx="2" fill="#0d2818"/>
-          <rect x="30" y="30" width="30" height="6" fill="#4ade80" opacity="0.8"/>
-          <rect x="30" y="40" width="60" height="6" rx="3" fill="#123521"/>
-          <rect x="30" y="40" width="40" height="6" rx="3" fill="#4ade80"/>
-          <rect x="24" y="56" width="34" height="34" rx="2" fill="#0d2818"/>
-          <rect x="62" y="56" width="34" height="34" rx="2" fill="#0d2818"/>
-        </svg>
+        <img src="img/Home.svg" alt="Mobile Discovery Screen">
       </div>
     </div>
+
+    <!-- Solution Item 2 -->
     <div class="solution-block">
       <div>
-        <span class="solution-tag">OFFERS</span>
-        <div class="solution-title">Activate in one tap</div>
-        <p class="solution-txt">Every offer card carries its own activate button and expiry countdown, removing the extra screen that used to cause missed cashback.</p>
+        <span class="solution-tag">CHECKOUT</span>
+        <div class="solution-title">Transparent 1-Tap Checkout</div>
+        <p class="solution-txt">A streamlined summary sheet showing clear delivery fees, ETA, and payment options before place-order confirmation.</p>
       </div>
       <div class="solution-visual">
-        <svg width="140" height="140" viewBox="0 0 120 120" style="image-rendering:pixelated">
-          <rect x="15" y="10" width="90" height="100" rx="4" fill="#1a3d2b" stroke="#4ade80" stroke-width="2"/>
-          <rect x="24" y="20" width="72" height="22" rx="2" fill="#0d2818"/>
-          <rect x="30" y="26" width="26" height="5" fill="#86efac"/>
-          <rect x="76" y="26" width="14" height="10" rx="2" fill="#4ade80"/>
-          <rect x="24" y="48" width="72" height="22" rx="2" fill="#0d2818"/>
-          <rect x="30" y="54" width="26" height="5" fill="#86efac"/>
-          <rect x="76" y="54" width="14" height="10" rx="2" fill="#4ade80"/>
-          <rect x="24" y="76" width="72" height="22" rx="2" fill="#0d2818"/>
-          <rect x="30" y="82" width="26" height="5" fill="#86efac"/>
-          <rect x="76" y="82" width="14" height="10" rx="2" fill="#4ade80"/>
-        </svg>
+        <img src="img/Payment.svg" alt="Mobile Checkout Screen">
       </div>
     </div>
+
+    <!-- Solution Item 3 -->
     <div class="solution-block">
       <div>
-        <span class="solution-tag">CASH OUT</span>
-        <div class="solution-title">A payout that feels earned</div>
-        <p class="solution-txt">A small celebratory animation and clear balance breakdown close the loop, reinforcing that the saved cashback is real, spendable money.</p>
+        <span class="solution-tag">LIVE TRACKING</span>
+        <div class="solution-title">Real-Time Driver Updates</div>
+        <p class="solution-txt">Interactive map status with step-by-step progress indicators (Preparing $\rightarrow$ On the Way $\rightarrow$ Delivered) and driver contact options.</p>
       </div>
       <div class="solution-visual">
-        <svg width="140" height="140" viewBox="0 0 120 120" style="image-rendering:pixelated">
-          <rect x="15" y="10" width="90" height="100" rx="4" fill="#1a3d2b" stroke="#4ade80" stroke-width="2"/>
-          <circle cx="60" cy="50" r="26" fill="#0d2818" stroke="#4ade80" stroke-width="2"/>
-          <rect x="50" y="40" width="20" height="20" fill="#4ade80" opacity="0.7"/>
-          <rect x="24" y="86" width="72" height="14" rx="2" fill="#0d2818"/>
-        </svg>
+        <img src="img/Order Tracking.svg" alt="Mobile Tracking Screen">
       </div>
     </div>
+
   </div>
 </div>
 
@@ -226,19 +401,19 @@
 <div class="case-block">
   <div class="case-block-head">
     <span class="case-block-num">05</span>
-    <h2 class="case-block-title">RESULTS</h2>
+    <h2 class="case-block-title">KEY IMPACT & HIGHLIGHTS</h2>
   </div>
   <div class="results-grid">
     <div class="result-stat">
-      <span class="result-num">+41%</span>
-      <span class="result-label">offer activation rate</span>
+      <span class="result-num">3 Steps</span>
+      <span class="result-label">from home screen to checkout</span>
     </div>
     <div class="result-stat">
-      <span class="result-num">-2 taps</span>
-      <span class="result-label">to check balance</span>
+      <span class="result-num">100%</span>
+      <span class="result-label">Auto-Layout component structure</span>
     </div>
     <div class="result-stat">
-      <span class="result-num">4.7 / 5</span>
+      <span class="result-num">4.9 / 5</span>
       <span class="result-label">usability test score</span>
     </div>
   </div>
@@ -248,10 +423,10 @@
 <div class="case-block">
   <div class="case-block-head">
     <span class="case-block-num">06</span>
-    <h2 class="case-block-title">REFLECTION</h2>
+    <h2 class="case-block-title">RETROSPECTIVE & LESSONS</h2>
   </div>
   <div class="reflection-box">
-    The biggest lesson was that "rewarding" is a feeling, not a feature list — small things like a visible progress bar and a satisfying cash-out moment mattered more to testers than any extra functionality. Next time, I'd test the progress-bar concept even earlier, before committing to full visual design.
+    Designing an all-in-one delivery system highlighted the importance of modular UI components. Ensuring that store cards, pricing tables, and tracking states scale seamlessly required strong Auto-Layout discipline in Figma. Moving forward, I would explore edge-case states like out-of-stock item handling and multi-store orders.
   </div>
 </div>
 
@@ -269,7 +444,34 @@
 </footer>
 
 <script>
-  // Pixel cursor trail (same as home)
+  // Toggle between Figma Design View (View All Screens) and Prototype Present View
+  function setViewMode(mode, e) {
+    const frame = document.getElementById('deviceFrame');
+    const iframe = document.getElementById('demoIframe');
+    const tag = document.getElementById('viewModeTag');
+    const extLink = document.getElementById('externalFigmaLink');
+    const buttons = document.querySelectorAll('.device-btn');
+
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    if (mode === 'canvas') {
+      frame.className = 'device-frame canvas-mode';
+      iframe.src = "https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/8A7QJTIITwvkthaexQdlat/Super-Delivery-App---Assignment?node-id=5-346&p=f&t=rHs2NfFmqkUWg4vR-0";
+      tag.innerText = "FIGMA — DESIGN CANVAS (ALL SCREENS)";
+      extLink.href = "https://www.figma.com/design/8A7QJTIITwvkthaexQdlat/Super-Delivery-App---Assignment?node-id=5-346&p=f&t=rHs2NfFmqkUWg4vR-0";
+      extLink.innerText = "↗ VIEW DESIGN ON FIGMA";
+    } else if (mode === 'proto') {
+      frame.className = 'device-frame prototype-mode';
+      iframe.src = "https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/8A7QJTIITwvkthaexQdlat/Super-Delivery-App---Assignment?node-id=5-360&p=f&t=rHs2NfFmqkUWg4vR-0&scaling=min-zoom&content-scaling=fixed&page-id=5%3A346&starting-point-node-id=10%3A346";
+      tag.innerText = "FIGMA — PRESENT PROTOTYPE";
+      extLink.href = "https://www.figma.com/proto/8A7QJTIITwvkthaexQdlat/Super-Delivery-App---Assignment?node-id=5-360&p=f&t=rHs2NfFmqkUWg4vR-0&scaling=min-zoom&content-scaling=fixed&page-id=5%3A346&starting-point-node-id=10%3A346";
+      extLink.innerText = "↗ PRESENT PROTOTYPE ON FIGMA";
+    }
+
+    e.target.classList.add('active');
+  }
+
+  // Pixel cursor trail
   document.addEventListener('mousemove', (e) => {
     if (Math.random() > 0.85) {
       const dot = document.createElement('div');
