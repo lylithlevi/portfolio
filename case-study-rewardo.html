@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REWARDO Case Study — Freelancer.DEV</title>
+<title>REWARDO Case Study — UX/UI Designer</title>
+<link rel="icon" type="img/tomato.png" href="img/tomato.png">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
@@ -113,7 +114,7 @@
   /* --- BIGGER & CRISPER IMAGE FRAMES --- */
   .case-cover-frame {
     width: 100%;
-    max-width: 1100px; /* Expanded cover frame */
+    max-width: 1100px;
     margin: 0 auto;
     background: #111;
     border: 3px solid var(--green, #4ade80);
@@ -134,41 +135,41 @@
   }
 
   /* Solution Container Alignment */
-.solution-block {
-  display: flex;
-  align-items: center; /* Keeps left text vertically centered with the frame */
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 48px;
-}
+  .solution-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
 
-/* Fixed-Size Green Visual Frame */
-.solution-visual {
-  flex-shrink: 0; /* Prevents frame from shrinking on smaller screens */
-  width: 100%;
-  max-width: 480px; 
-  height: 270px; /* Fixed height creates identical frames for all 3 items */
-  background: #0d2818;
-  border: 2px solid var(--green, #4ade80);
-  border-radius: 12px;
-  padding: 8px; /* Consistent inner padding */
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden; /* Clips image edges to fit neatly inside the green border */
-}
+  /* Fixed-Size Green Visual Frame */
+  .solution-visual {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 480px; 
+    height: 270px;
+    background: #0d2818;
+    border: 2px solid var(--green, #4ade80);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
 
-/* Uniform Image Fitting */
-.solution-visual img {
-  width: 100%;
-  height: 100%;
-  border-radius: 6px;
-  display: block;
-  object-fit: cover; /* Fits images cleanly inside the frame without distortion */
-  object-position: top center; /* Keeps top headers visible */
-}
+  /* Uniform Image Fitting */
+  .solution-visual img {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    display: block;
+    object-fit: cover;
+    object-position: top center;
+  }
 
   @media (max-width: 850px) {
     .solution-block {
@@ -189,7 +190,7 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo">
-    ✿ Freelancer.DEV <span class="blink">_</span>
+    ✿ UX/UI & Web <span class="blink">_</span>
   </div>
   <ul>
     <li><a href="index.html#skills">Skills</a></li>
@@ -260,12 +261,12 @@
       <!-- Simulated Header Bar -->
       <div class="frame-bar">
         <span class="frame-dots"><span></span><span></span><span></span></span>
-        <span class="frame-url">lylithlevi.github.io/rewardo/pages/stores.html</span>
+        <span class="frame-url">https://tolalalalala.github.io/rewardo/</span>
       </div>
 
       <!-- Live Web App Embed -->
       <iframe 
-        src="https://lylithlevi.github.io/rewardo/" 
+        src="https://tolalalalala.github.io/rewardo/" 
         title="Rewardo Live Demo" 
         loading="lazy">
       </iframe>
@@ -371,7 +372,7 @@
         <p class="solution-txt">A structured store directory featuring both local and international brands, allowing users to quickly discover active cashback rates and featured deal categories.</p>
       </div>
       <div class="solution-visual">
-        <img src="img/Stores.svg" alt="Merchant Hub Preview">
+        <img src="img/Stores.svg" alt="Local & Global Merchant Hub Interface Preview">
       </div>
     </div>
 
@@ -382,7 +383,7 @@
         <p class="solution-txt">A clear financial breakdown tracking pending vs. available balance, lifetime rewards earned, and recent purchase activity with zero ambiguity.</p>
       </div>
       <div class="solution-visual">
-        <img src="img/Dashboard.svg" alt="Merchant Hub Preview">
+        <img src="img/Dashboard.svg" alt="Real-Time Earnings Dashboard Preview">
       </div>
     </div>
 
@@ -393,7 +394,7 @@
         <p class="solution-txt">Designed for effortless cash-outs direct to local payment channels like ABA Pay, Bakong, and Wing with clear progress indicators and instant status feedback.</p>
       </div>
       <div class="solution-visual">
-        <img src="img/User.svg" alt="Merchant Hub Preview">
+        <img src="img/User.svg" alt="Seamless Local Withdrawals and Payout Interface Preview">
       </div>
     </div>
 
@@ -406,12 +407,12 @@
 <div class="case-block">
   <div class="case-block-head">
     <span class="case-block-num">05</span>
-    <h2 class="case-block-title">RESULTS</h2>
+    <h2 class="case-block-title">RESULTS & VALIDATION</h2>
   </div>
   <div class="results-grid">
     <div class="result-stat">
       <span class="result-num">+41%</span>
-      <span class="result-label">offer activation rate</span>
+      <span class="result-label">offer activation rate (prototype testing)</span>
     </div>
     <div class="result-stat">
       <span class="result-num">-2 taps</span>
@@ -419,7 +420,7 @@
     </div>
     <div class="result-stat">
       <span class="result-num">4.7 / 5</span>
-      <span class="result-label">usability test score</span>
+      <span class="result-label">usability score (N=5 testers)</span>
     </div>
   </div>
 </div>
@@ -443,7 +444,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">✿ Freelancer.DEV</div>
+  <div class="footer-logo">✿ Lily · UX/UI & Web Developer</div>
   <p>Made with <span>♥</span> pixel by pixel · 2026</p>
   <p style="color:#495057; font-size:13px">↑ <a href="#" style="color:var(--green);text-decoration:none" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP</a></p>
 </footer>
